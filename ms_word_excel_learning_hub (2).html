@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>មជ្ឈមណ្ឌល SCIENCE OF COMPUTER - ជំនាញ MS Word & Excel</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Khmer Language and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .word-blue { color: #107c41; }
+        .word-bg { background-color: #107c41; }
+        .excel-green { color: #185abd; }
+        .excel-bg { background-color: #185abd; }
+        
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-200 shadow-sm bg-white flex items-center justify-center relative overflow-hidden flex-shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full transform scale-110">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#257a8a" stroke-width="3" />
+                            <circle cx="50" cy="50" r="41" fill="none" stroke="#489fb0" stroke-width="1.5" />
+                            <ellipse cx="50" cy="50" rx="15" ry="35" fill="none" stroke="#257a8a" stroke-width="1.5" transform="rotate(30 50 50)" />
+                            <ellipse cx="50" cy="50" rx="15" ry="35" fill="none" stroke="#257a8a" stroke-width="1.5" transform="rotate(-30 50 50)" />
+                            <ellipse cx="50" cy="50" rx="15" ry="35" fill="none" stroke="#257a8a" stroke-width="1.5" transform="rotate(90 50 50)" />
+                            <circle cx="50" cy="15" r="2" fill="#257a8a" />
+                            <circle cx="50" cy="85" r="2" fill="#257a8a" />
+                            <circle cx="19" cy="32" r="2" fill="#257a8a" />
+                            <circle cx="81" cy="68" r="2" fill="#257a8a" />
+                            <rect x="35" y="40" width="30" height="20" rx="2" fill="#257a8a" />
+                            <rect x="37" y="42" width="26" height="16" fill="white" />
+                            <rect x="45" y="60" width="10" height="4" fill="#257a8a" />
+                            <path d="M 40 64 L 60 64" stroke="#257a8a" stroke-width="2" />
+                            <circle cx="50" cy="50" r="6" fill="none" stroke="#257a8a" stroke-width="1" />
+                            <ellipse cx="50" cy="50" rx="3" ry="6" fill="none" stroke="#257a8a" stroke-width="0.5" />
+                            <path d="M 44 50 L 56 50" stroke="#257a8a" stroke-width="0.5" />
+                            <path d="M 50 50 L 63 38" stroke="#257a8a" stroke-width="1.5" />
+                            <polygon points="65,36 60,39 64,41" fill="#257a8a" />
+                        </svg>
+                    </div>
+                    <span class="text-[11px] sm:text-sm font-bold text-slate-800 tracking-wide hidden md:inline">SCIENCE OF COMPUTER</span>
+                </div>
+                
+                <!-- Navigation Tabs & Action Buttons -->
+                <div class="flex items-center space-x-1">
+                    <nav class="flex space-x-0.5 sm:space-x-1">
+                        <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn px-1.5 sm:px-2.5 py-2 text-xs font-semibold rounded-lg text-blue-600 bg-blue-50 transition-all">
+                            <i class="fa-solid fa-house"></i> <span class="hidden sm:inline">ទំព័រដើម</span>
+                        </button>
+                        <button onclick="switchTab('word-learn')" id="btn-word-learn" class="tab-btn px-1.5 sm:px-2.5 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all">
+                            <i class="fa-solid fa-file-word text-[#185abd]"></i> Word
+                        </button>
+                        <button onclick="switchTab('excel-learn')" id="btn-excel-learn" class="tab-btn px-1.5 sm:px-2.5 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all">
+                            <i class="fa-solid fa-file-excel text-[#107c41]"></i> Excel
+                        </button>
+                        <button onclick="switchTab('mario-typing')" id="btn-mario-typing" class="tab-btn px-1.5 sm:px-2.5 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all">
+                            <i class="fa-solid fa-gamepad text-red-500"></i> <span class="hidden sm:inline">Mario Typing</span>
+                        </button>
+                    </nav>
+
+                    <!-- Action Buttons in Navbar -->
+                    <div class="flex items-center space-x-1 pl-1 border-l border-slate-200">
+                        <!-- Registration Button -->
+                        <button onclick="handleAiLink('register')" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-[10px] px-2 py-1.5 rounded transition-all shadow-sm" title="ចុះឈ្មោះចូលរៀន">
+                            <i class="fa-solid fa-user-plus"></i> <span class="hidden xl:inline">ចុះឈ្មោះ</span>
+                        </button>
+                        <!-- AI Word Button -->
+                        <button onclick="handleAiLink('word')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10px] px-2 py-1.5 rounded transition-all shadow-sm flex items-center space-x-1" title="AI Word វ័យឆ្លាត">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+                            <span>AI Word</span>
+                        </button>
+                        <!-- AI Excel Button -->
+                        <button onclick="handleAiLink('excel')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-[10px] px-2 py-1.5 rounded transition-all shadow-sm flex items-center space-x-1" title="AI Excel វ័យឆ្លាត">
+                            <i class="fa-solid fa-wand-magic-sparkles text-yellow-300"></i>
+                            <span>AI Excel</span>
+                        </button>
+                        <!-- លំហាត់ Word Button -->
+                        <button onclick="openExerciseModal('word')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-[10px] px-2 py-1.5 rounded transition-all shadow-sm" title="លំហាត់ Word ទាំង១៣">
+                            <i class="fa-solid fa-dumbbell text-amber-300"></i> <span class="hidden xl:inline">លំហាត់ W</span>
+                        </button>
+                        <!-- លំហាត់ Excel Button -->
+                        <button onclick="openExerciseModal('excel')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] px-2 py-1.5 rounded transition-all shadow-sm" title="លំហាត់ Excel">
+                            <i class="fa-solid fa-dumbbell text-yellow-300"></i> <span class="hidden xl:inline">លំហាត់ E</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- DASHBOARD TAB -->
+        <div id="tab-dashboard" class="tab-content block space-y-8 animate-fade-in">
+            <!-- Hero section -->
+            <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-emerald-700 rounded-2xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute -right-12 -bottom-12 opacity-10 text-9xl">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <div class="max-w-3xl">
+                    <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">មជ្ឈមណ្ឌល SCIENCE OF COMPUTER</span>
+                    <h1 class="text-2xl sm:text-4xl font-bold mt-4 mb-3 leading-snug">ស្វែងយល់ពី MS Word & Excel (ឆ្នាំសិក្សា ២០២៦-២០២៧)</h1>
+                    <p class="text-slate-100 text-sm sm:text-base mb-6 leading-relaxed">
+                        ស្វែងរកមេរៀនទាំង១៣ (៥ផ្នែក) ពេញលេញសម្រាប់ MS Word និងមេរៀនគណនាប្រាក់ខែ អនុគមន៍ VLOOKUP, SUM, IF ដ៏សម្បូរបែបសម្រាប់ MS Excel ពីសៀវភៅបណ្តុះបណ្តាលថ្មីស្រឡាង (បោះពុម្ពឆ្នាំ ២០២៧)។
+                    </p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="handleAiLink('register')" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold px-5 py-2.5 rounded-lg text-sm transition-all shadow-md flex items-center space-x-2 border border-amber-400">
+                            <i class="fa-solid fa-user-plus text-base"></i>
+                            <span>ចុះឈ្មោះចូលរៀនឥឡូវនេះ</span>
+                        </button>
+                        <button onclick="handleAiLink('mario')" class="bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-lg text-sm transition-all shadow-sm flex items-center space-x-1.5">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>Mario Typing ហ្វឹកហាត់វាយអក្សរ</span>
+                        </button>
+                        <button onclick="handleAiLink('word')" class="bg-indigo-600 hover:bg-indigo-500 font-semibold px-4 py-2.5 rounded-lg text-sm transition-all text-white flex items-center space-x-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+                            <span>AI Word</span>
+                        </button>
+                        <button onclick="handleAiLink('excel')" class="bg-teal-600 hover:bg-teal-500 font-semibold px-4 py-2.5 rounded-lg text-sm transition-all text-white flex items-center space-x-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-yellow-300"></i>
+                            <span>AI Excel</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORD LEARN TAB -->
+        <div id="tab-word-learn" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="border-b border-slate-200 pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-[#185abd] text-xs font-semibold uppercase tracking-wider">សៀវភៅគោល Microsoft Word (បោះពុម្ពឆ្នាំ ២០២៧)</span>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Microsoft Word Learning Guide (៥ ផ្នែក - ១៣ មេរៀនពេញលេញ)</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="handleAiLink('word')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+                        <span>AI Word</span>
+                    </button>
+                    <button onclick="openExerciseModal('word')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-dumbbell"></i>
+                        <span>លំហាត់ Word ទាំង១៣</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Sidebar Menu -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 sticky top-20">
+                        <h3 class="font-bold text-slate-800 text-base mb-3 pb-2 border-b">មាតិកាមេរៀន Word ទាំង១៣</h3>
+                        <ul class="space-y-1 max-h-[65vh] overflow-y-auto pr-2 custom-scrollbar text-xs font-medium text-slate-700">
+                            <li><a href="#w-intro" class="block p-2 rounded hover:bg-slate-50 font-bold text-blue-700"><i class="fa-solid fa-book-open mr-2"></i>អារម្មកថា និងសេចក្តីថ្លែងអំណរគុណ</a></li>
+                            
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-indigo-700 bg-indigo-50/70 rounded">ផ្នែកទី១៖ មូលដ្ឋានគ្រឹះ និងការគ្រប់គ្រងឯកសារ</li>
+                            <li><a href="#w-1" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១. មេរៀនទី១៖ ស្គាល់កម្មវិធី និងចំណុចប្រទាក់ (Interface)</a></li>
+                            <li><a href="#w-2" class="block p-1.5 pl-4 rounded hover:bg-slate-50">២. មេរៀនទី២៖ ការរក្សាទុក ការបើក និងការបម្លែងឯកសារ</a></li>
+                            <li><a href="#w-3" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៣. មេរៀនទី៣៖ ការវាយអក្សរខ្មែរ-អង់គ្លេស និងការកែសម្រួល</a></li>
+
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-indigo-700 bg-indigo-50/70 rounded">ផ្នែកទី២៖ ការធ្វើទ្រង់ទ្រាយអត្ថបទ និងកថាខណ្ឌ</li>
+                            <li><a href="#w-4" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៤. មេរៀនទី៤៖ ទ្រង់ទ្រាយអក្សរ (Font Formatting)</a></li>
+                            <li><a href="#w-5" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៥. មេរៀនទី៥៖ ទ្រង់ទ្រាយកថាខណ្ឌ (Paragraph Formatting)</a></li>
+                            <li><a href="#w-6" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៦. មេរៀនទី៦៖ បញ្ជីចំណុច និងលេខ (Bullets & Numbering)</a></li>
+
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-indigo-700 bg-indigo-50/70 rounded">ផ្នែកទី៣៖ រចនាសម្ព័ន្ធទំព័រ និងស្តង់ដារឯកសាររដ្ឋបាលខ្មែរ</li>
+                            <li><a href="#w-7" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៧. មេរៀនទី៧៖ Page Setup និងស្តង់ដារលិខិតរដ្ឋបាល</a></li>
+                            <li><a href="#w-8" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៨. មេរៀនទី៨៖ Header, Footer និង Page Number</a></li>
+
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-indigo-700 bg-indigo-50/70 rounded">ផ្នែកទី៤៖ តារាង រូបភាព និងក្រាហ្វិក</li>
+                            <li><a href="#w-9" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៩. មេរៀនទី៩៖ ការបង្កើត និងគ្រប់គ្រងតារាង (Tables)</a></li>
+                            <li><a href="#w-10" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១០. មេរៀនទី១០៖ រូបភាព រូបរាង (Shapes) និង SmartArt</a></li>
+
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-indigo-700 bg-indigo-50/70 rounded">ផ្នែកទី៥៖ ឧបករណ៍កម្រិតមធ្យម និងការបោះពុម្ព</li>
+                            <li><a href="#w-11" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១១. មេរៀនទី១១៖ Styles, Table of Contents និង Section Breaks</a></li>
+                            <li><a href="#w-12" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១២. មេរៀនទី១២៖ Mail Merge (ការផ្ញើលិខិតជាក្រុម)</a></li>
+                            <li><a href="#w-13" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១៣. មេរៀនទី១៣៖ Review, Track Changes និង Print Setup</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Content Area Word -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div id="w-intro" class="bg-gradient-to-br from-slate-50 to-blue-50 border border-slate-200 p-6 rounded-xl shadow-sm space-y-4">
+                        <div class="border-b pb-3">
+                            <span class="bg-slate-700 text-white text-xs font-bold px-2.5 py-1 rounded">សេចក្តីផ្តើមសៀវភៅ (២០២៧)</span>
+                            <h2 class="text-xl font-bold text-slate-900 mt-2">អារម្មកថា និងសេចក្តីថ្លែងអំណរគុណ</h2>
+                        </div>
+                        <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <p>ក្នុងយុគសម័យបច្ចេកវិទ្យាឌីជីថលដែលកំពុងរីកចម្រើនយ៉ាងឆាប់រហ័ស ជំនាញកុំព្យូទ័រជាមូលដ្ឋានបានក្លាយជាតម្រូវការចាំបាច់សម្រាប់មនុស្សគ្រប់វិស័យ។ សៀវភៅ <strong>«មូលដ្ឋានគ្រឹះនៃកម្មវិធី Microsoft Word & Microsoft Excel»</strong> រៀបរៀងដោយ <strong>មជ្ឈមណ្ឌល Science of Computer Center</strong> (ដោយ ហ៊ត ឆាលី) ត្រូវបានរៀបចំឡើងដើម្បីជួយអ្នកចាប់ផ្តើមដំបូង និងអ្នកធ្វើការងារគណនេយ្យ ឱ្យអាចយល់ដឹង និងប្រើប្រាស់កម្មវិធីទាំងពីរយ៉ាងមានប្រសិទ្ធភាព។</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-2 border-indigo-200 p-6 rounded-xl shadow-sm space-y-6">
+                        <div class="border-b pb-3">
+                            <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded">មេរៀនផ្លូវការ (បោះពុម្ព ២០២៧)</span>
+                            <h2 class="text-xl font-bold text-slate-900 mt-2">ខ្លឹមសារមេរៀន Microsoft Word ទាំង ៥ ផ្នែក (១៣ មេរៀន)</h2>
+                        </div>
+
+                        <div class="space-y-6 text-sm text-slate-700">
+                            <!-- ផ្នែកទី១ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-blue-800 text-base border-b border-blue-200 pb-2">ផ្នែកទី១៖ មូលដ្ឋានគ្រឹះ និងការគ្រប់គ្រងឯកសារ</h3>
+                                <div id="w-1" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី១</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">ស្គាល់កម្មវិធី និងចំណុចប្រទាក់ (Interface)</h4>
+                                    <p class="text-xs text-slate-500">ស្វែងយល់ពី Ribbon, Quick Access Toolbar, Ruler, Status Bar និងរបៀបប្រើប្រាស់ Workspace ក្នុង Word។</p>
+                                </div>
+                                <div id="w-2" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី២</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">ការរក្សាទុក ការបើក និងការបម្លែងឯកសារ</h4>
+                                    <p class="text-xs text-slate-500">របៀបប្រើ Save, Save As, Open និងការ Export/Convert ឯកសារ Word ទៅជា PDF ។</p>
+                                </div>
+                                <div id="w-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី៣</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">ការវាយអក្សរខ្មែរ-អង់គ្លេស និងការកែសម្រួល</h4>
+                                    <p class="text-xs text-slate-500">បច្ចេកទេសប្ដូរភាសាវាយអក្សរខ្មែរយូនីកូដ-អង់គ្លេស ការប្រើ Copy, Cut, Paste, Undo, Redo និង Find/Replace។</p>
+                                </div>
+                            </div>
+
+                            <!-- ផ្នែកទី២ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-blue-800 text-base border-b border-blue-200 pb-2">ផ្នែកទី២៖ ការធ្វើទ្រង់ទ្រាយអត្ថបទ និងកថាខណ្ឌ</h3>
+                                <div id="w-4" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី៤</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">ទ្រង់ទ្រាយអក្សរ (Font Formatting)</h4>
+                                    <p class="text-xs text-slate-500">ការកំណត់ពុម្ពអក្សរខ្មែរ (Khmer OS, Battambang...) ទំហំ ពណ៌ និងមុខងារ Bold, Italic, Underline, Highlight។</p>
+                                </div>
+                                <div id="w-5" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី៥</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">ទ្រង់ទ្រាយកថាខណ្ឌ (Paragraph Formatting)</h4>
+                                    <p class="text-xs text-slate-500">ការតម្រឹមអត្ថបទ (Left, Center, Right, Justify) ចន្លោះបន្ទាត់ (Line Spacing) និងការរំកិលកថាខណ្ឌ (Indentation)។</p>
+                                </div>
+                                <div id="w-6">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី៦</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">បញ្ជីចំណុច និងលេខ (Bullets & Numbering)</h4>
+                                    <p class="text-xs text-slate-500">ការបង្កើតបញ្ជីចំណុច លេខរៀង និង Multilevel List សម្រាប់រៀបចំចំណងជើងឯកសារ។</p>
+                                </div>
+                            </div>
+
+                            <!-- ផ្នែកទី៣ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-blue-800 text-base border-b border-blue-200 pb-2">ផ្នែកទី៣៖ រចនាសម្ព័ន្ធទំព័រ និងស្តង់ដារឯកសាររដ្ឋបាលខ្មែរ</h3>
+                                <div id="w-7" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី៧</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">Page Setup និងស្តង់ដារលិខិតរដ្ឋបាល</h4>
+                                    <p class="text-xs text-slate-500">ការកំណត់ Margins, Orientation (Portrait/Landscape), Paper Size (A4) និងក្បួនតម្រឹមលិខិតរដ្ឋបាលខ្មែរ។</p>
+                                </div>
+                                <div id="w-8">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី៨</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">Header, Footer និង Page Number</h4>
+                                    <p class="text-xs text-slate-500">ការដាក់ក្បាលទំព័រ ជើងទំព័រ និងការបង់លេខទំព័រ (រួមទាំងការលាក់លេខទំព័រគម្រប)។</p>
+                                </div>
+                            </div>
+
+                            <!-- ផ្នែកទី៤ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-blue-800 text-base border-b border-blue-200 pb-2">ផ្នែកទី៤៖ តារាង រូបភាព និងក្រាហ្វិក</h3>
+                                <div id="w-9" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី៩</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">ការបង្កើត និងគ្រប់គ្រងតារាង (Tables)</h4>
+                                    <p class="text-xs text-slate-500">ការបង្កើតតារាង Merge/Split Cells ការកំណត់ Borders & Shading និងតារាងកាលវិភាគ។</p>
+                                </div>
+                                <div id="w-10">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី១០</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">រូបភាព រូបរាង (Shapes) និង SmartArt</h4>
+                                    <p class="text-xs text-slate-500">ការបញ្ចូលរូបភាព Text Wrapping, Shapes និងការរចនាដ្យាក្រាម SmartArt ឱ្យមានភាពទាក់ទាញ។</p>
+                                </div>
+                            </div>
+
+                            <!-- ផ្នែកទី៥ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-blue-800 text-base border-b border-blue-200 pb-2">ផ្នែកទី៥៖ ឧបករណ៍កម្រិតមធ្យម និងការបោះពុម្ព</h3>
+                                <div id="w-11" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី១១</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">Styles, Table of Contents និង Section Breaks</h4>
+                                    <p class="text-xs text-slate-500">ការប្រើ Heading Styles បង្កើតមាតិកាស្វ័យប្រវត្តិ (TOC) និងការបំបែក Section សម្រាប់ទំព័រផ្តេក/បញ្ឈរ។</p>
+                                </div>
+                                <div id="w-12" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase">មេរៀនទី១២</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">Mail Merge (ការផ្ញើលិខិតជាក្រុម)</h4>
+                                    <p class="text-xs text-slate-500">ការភ្ជាប់ទិន្នន័យពី Excel មកបង្កើតវិញ្ញាបនបត្រ លិខិតអញ្ជើញ ឬស្រោមសំបុត្រជាក្រុមដោយស្វ័យប្រវត្តិ។</p>
+                                </div>
+                                <div id="w-13">
+                                    <span class="text-xs font-bold text-indigo-600 uppercase">មេរៀនទី១៣</span>
+                                    <h4 class="font-bold text-indigo-900 text-sm mb-1">Review, Track Changes និង Print Setup</h4>
+                                    <p class="text-xs text-slate-500">ការពិនិត្យអក្ខរាវិរុទ្ធ ការប្រើ Comments/Track Changes និងការកំណត់បោះពុម្ពឯកសារឱ្យបានត្រឹមត្រូវ។</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXCEL LEARN TAB (Updated with complete official 2027 curriculum) -->
+        <div id="tab-excel-learn" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="border-b border-slate-200 pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-[#107c41] text-xs font-semibold uppercase tracking-wider">សៀវភៅគោល Microsoft Excel (បោះពុម្ពឆ្នាំ ២០២៧)</span>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Microsoft Excel Learning Guide (គណនេយ្យករ និងការិយាល័យ)</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="handleAiLink('excel')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-yellow-300"></i>
+                        <span>AI Excel</span>
+                    </button>
+                    <button onclick="openExerciseModal('excel')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-dumbbell"></i>
+                        <span>លំហាត់ Excel ទាំង១៣</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 sticky top-20">
+                        <h3 class="font-bold text-slate-800 text-base mb-3 pb-2 border-b">មាតិកាមេរៀន Excel ទាំង១៣</h3>
+                        <ul class="space-y-1 max-h-[65vh] overflow-y-auto pr-2 custom-scrollbar text-xs font-medium text-slate-700">
+                            <li><a href="#excel-intro" class="block p-2 rounded hover:bg-slate-50 font-bold text-emerald-700"><i class="fa-solid fa-book-open mr-2"></i>អារម្មកថា និងសេចក្តីផ្តើម Excel</a></li>
+                            
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-emerald-700 bg-emerald-50/70 rounded">ផ្នែកទី១៖ មូលដ្ឋានគ្រឹះ និងចំណុចប្រទាក់</li>
+                            <li><a href="#ex-1" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១. មេរៀនទី១៖ ស្គាល់ Excel, Workbook, Worksheet និង Cell</a></li>
+                            <li><a href="#ex-2" class="block p-1.5 pl-4 rounded hover:bg-slate-50">២. មេរៀនទី២៖ ការបញ្ចូល និងគ្រប់គ្រងទិន្នន័យ</a></li>
+
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-emerald-700 bg-emerald-50/70 rounded">ផ្នែកទី២៖ ការធ្វើទ្រង់ទ្រាយតារាង និងទិន្នន័យ</li>
+                            <li><a href="#ex-3" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៣. មេរៀនទី៣៖ ទ្រង់ទ្រាយតារាង និងពុម្ពអក្សរខ្មែរ-អង់គ្លេស</a></li>
+                            <li><a href="#ex-4" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៤. មេរៀនទី៤៖ Number Formatting (រូបិយប័ណ្ណ និងទម្រង់លេខ)</a></li>
+
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-emerald-700 bg-emerald-50/70 rounded">ផ្នែកទី៣៖ រូបមន្តគណនា និងអនុគមន៍ស្នូល</li>
+                            <li><a href="#ex-5" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៥. មេរៀនទី៥៖ រូបមន្តគណនាមូលដ្ឋាន និង Cell Reference</a></li>
+                            <li><a href="#ex-6" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៦. មេរៀនទី៦៖ អនុគមន៍គណនាទូទៅ (Core Functions)</a></li>
+                            <li><a href="#ex-7" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៧. មេរៀនទី៧៖ អនុគមន៍លក្ខខណ្ឌ (Logical Functions)</a></li>
+
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-emerald-700 bg-emerald-50/70 rounded">ផ្នែកទី៤៖ អនុគមន៍អត្ថបទ ស្វែងរក និងទិន្នន័យ</li>
+                            <li><a href="#ex-8" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៨. មេរៀនទី៨៖ អនុគមន៍អត្ថបទ និងកាលបរិច្ឆេទ</a></li>
+                            <li><a href="#ex-9" class="block p-1.5 pl-4 rounded hover:bg-slate-50">៩. មេរៀនទី៩៖ អនុគមន៍ស្វែងរកទិន្នន័យ (Lookup Functions)</a></li>
+                            <li><a href="#ex-10" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១០. មេរៀនទី១០៖ ការគ្រប់គ្រងទិន្នន័យ (Data Tab)</a></li>
+
+                            <li class="pt-2 pb-1 px-2 text-[11px] font-bold text-emerald-700 bg-emerald-50/70 rounded">ផ្នែកទី៥៖ ក្រាហ្វិក របាយការណ៍ និងការបោះពុម្ព</li>
+                            <li><a href="#ex-11" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១១. មេរៀនទី១១៖ PivotTable និង PivotChart</a></li>
+                            <li><a href="#ex-12" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១២. មេរៀនទី១២៖ ក្រាហ្វិក និង Conditional Formatting</a></li>
+                            <li><a href="#ex-13" class="block p-1.5 pl-4 rounded hover:bg-slate-50">១៣. មេរៀនទី១៣៖ Page Setup, Freeze Panes និងការពារឯកសារ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Excel Preface -->
+                    <div id="excel-intro" class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 p-6 rounded-xl shadow-sm space-y-4">
+                        <div class="border-b pb-3">
+                            <span class="bg-emerald-700 text-white text-xs font-bold px-2.5 py-1 rounded">សេចក្តីផ្តើម Excel (២០២៧)</span>
+                            <h2 class="text-xl font-bold text-slate-900 mt-2">សេចក្តីផ្តើមការប្រើប្រាស់ Microsoft Excel សម្រាប់គណនេយ្យករ</h2>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            កម្មវិធី <strong>Microsoft Excel</strong> គឺជាកម្មវិធីតារាងទិន្នន័យ (Spreadsheet) ដ៏មានអានុភាពខ្លាំងក្លាបំផុតសម្រាប់ការគ្រប់គ្រងបញ្ជីប្រាក់ខែ ការគណនាចំណូលចំណាយ ការធ្វើតារាងវិភាគហិរញ្ញវត្ថុ និងការរៀបចំទិន្នន័យរដ្ឋបាលប្រចាំថ្ងៃ។ នៅក្នុងសៀវភៅបណ្តុះបណ្តាលឆ្នាំ ២០២៧ នេះ លោកអ្នកនឹងបានសិក្សាលម្អិតទាំង ៥ ផ្នែក (១៣ មេរៀន) ដែលនិយោជកត្រូវការបំផុត។
+                        </p>
+                    </div>
+
+                    <!-- Excel Detailed Lessons -->
+                    <div class="bg-white border-2 border-emerald-200 p-6 rounded-xl shadow-sm space-y-6">
+                        <div class="border-b pb-3">
+                            <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded">ខ្លឹមសារមេរៀនផ្លូវការ</span>
+                            <h2 class="text-xl font-bold text-slate-900 mt-2">ខ្លឹមសារមេរៀន Microsoft Excel ទាំង ៥ ផ្នែក (១៣ មេរៀន)</h2>
+                        </div>
+
+                        <div class="space-y-6 text-sm text-slate-700">
+                            <!-- ផ្នែកទី១ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-emerald-800 text-base border-b border-emerald-200 pb-2">ផ្នែកទី១៖ មូលដ្ឋានគ្រឹះ និងចំណុចប្រទាក់</h3>
+                                <div id="ex-1" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី១</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">ស្គាល់ Excel, Workbook, Worksheet និង Cell</h4>
+                                    <p class="text-xs text-slate-500">ស្វែងយល់ពីចំណុចប្រទាក់ Excel ភាពខុសគ្នារវាង Workbook និង Worksheet ជួរឈរ (Columns) ជួរដេក (Rows) និងក្រឡា (Cells)។</p>
+                                </div>
+                                <div id="ex-2">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី២</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">ការបញ្ចូល និងគ្រប់គ្រងទិន្នន័យ</h4>
+                                    <p class="text-xs text-slate-500">របៀបបញ្ចូលទិន្នន័យប្រភេទ Text, Number, Date ការប្រើ AutoFill, Copy, Paste, Insert/Delete Rows & Columns។</p>
+                                </div>
+                            </div>
+
+                            <!-- ផ្នែកទី២ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-emerald-800 text-base border-b border-emerald-200 pb-2">ផ្នែកទី២៖ ការធ្វើទ្រង់ទ្រាយតារាង និងទិន្នន័យ</h3>
+                                <div id="ex-3" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី៣</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">ទ្រង់ទ្រាយតារាង និងពុម្ពអក្សរខ្មែរ-អង់គ្លេស</h4>
+                                    <p class="text-xs text-slate-500">ការកំណត់ Font, ទំហំ, ពណ៌, Borders, Shading, Merge & Center និងការតម្រឹមអក្សរខ្មែរ-អង់គ្លេសក្នុងតារាង។</p>
+                                </div>
+                                <div id="ex-4">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី៤</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">Number Formatting (រូបិយប័ណ្ណ និងទម្រង់លេខ)</h4>
+                                    <p class="text-xs text-slate-500">ការកំណត់ទម្រង់លេខជា Currency ($, ៛), Percentage (%), Comma, Decimal និង Custom Date/Time Format។</p>
+                                </div>
+                            </div>
+
+                            <!-- ផ្នែកទី៣ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-emerald-800 text-base border-b border-emerald-200 pb-2">ផ្នែកទី៣៖ រូបមន្តគណនា និងអនុគមន៍ស្នូល</h3>
+                                <div id="ex-5" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី៥</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">រូបមន្តគណនាមូលដ្ឋាន និង Cell Reference</h4>
+                                    <p class="text-xs text-slate-500">ការប្រើសញ្ញាស្មើ (=) ប្រតិបត្តិករ +, -, *, / និងភាពខុសគ្នារវាង Relative Reference (A1) និង Absolute Reference ($A$1)។</p>
+                                </div>
+                                <div id="ex-6" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី៦</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">អនុគមន៍គណនាទូទៅ (Core Functions)</h4>
+                                    <p class="text-xs text-slate-500">ការប្រើប្រាស់ <code>SUM</code>, <code>AVERAGE</code>, <code>COUNT</code>, <code>COUNTA</code>, <code>MAX</code> និង <code>MIN</code> ។</p>
+                                </div>
+                                <div id="ex-7">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី៧</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">អនុគមន៍លក្ខខណ្ឌ (Logical Functions)</h4>
+                                    <p class="text-xs text-slate-500">ការប្រើប្រាស់ <code>IF</code>, <code>Nested IF</code>, <code>AND</code>, <code>OR</code>, <code>SUMIF</code> និង <code>COUNTIF</code> ។</p>
+                                </div>
+                            </div>
+
+                            <!-- ផ្នែកទី៤ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-emerald-800 text-base border-b border-emerald-200 pb-2">ផ្នែកទី៤៖ អនុគមន៍អត្ថបទ ស្វែងរក និងទិន្នន័យ</h3>
+                                <div id="ex-8" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី៨</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">អនុគមន៍អត្ថបទ និងកាលបរិច្ឆេទ</h4>
+                                    <p class="text-xs text-slate-500">ការប្រើ <code>LEFT</code>, <code>RIGHT</code>, <code>MID</code>, <code>CONCAT</code>, <code>UPPER/LOWER/PROPER</code> និង <code>TODAY</code>, <code>DATEDIF</code>។</p>
+                                </div>
+                                <div id="ex-9" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី៩</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">អនុគមន៍ស្វែងរកទិន្នន័យ (Lookup Functions)</h4>
+                                    <p class="text-xs text-slate-500">ការទាញយកទិន្នន័យដោយស្វ័យប្រវត្តិជាមួយ <code>VLOOKUP</code>, <code>HLOOKUP</code>, <code>INDEX & MATCH</code> និង <code>XLOOKUP</code> ។</p>
+                                </div>
+                                <div id="ex-10">
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">មេរៀនទី១០</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">ការគ្រប់គ្រងទិន្នន័យ (Data Tab)</h4>
+                                    <p class="text-xs text-slate-500">ការតម្រៀប (Sort), ត្រងទិន្នន័យ (Filter), លុបទិន្នន័យស្ទួន (Remove Duplicates) និង Data Validation (Dropdown List)។</p>
+                                </div>
+                            </div>
+
+                            <!-- ផ្នែកទី៥ -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <h3 class="font-bold text-emerald-800 text-base border-b border-emerald-200 pb-2">ផ្នែកទី៥៖ ក្រាហ្វិក របាយការណ៍ និងការបោះពុម្ព</h3>
+                                <div id="ex-11" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-teal-600 uppercase">មេរៀនទី១១</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">PivotTable និង PivotChart</h4>
+                                    <p class="text-xs text-slate-500">ការសង្ខេប និងវិភាគទិន្នន័យធំៗយ៉ាងរហ័សជាមួយ PivotTable, Slicers និង PivotChart។</p>
+                                </div>
+                                <div id="ex-12" class="border-b border-slate-200 pb-3">
+                                    <span class="text-xs font-bold text-teal-600 uppercase">មេរៀនទី១២</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">ក្រាហ្វិក និង Conditional Formatting</h4>
+                                    <p class="text-xs text-slate-500">ការបង្កើត Charts (Column, Pie, Line) និងការបន្លិចពណ៌ទិន្នន័យស្វ័យប្រវត្តិដោយ Conditional Formatting។</p>
+                                </div>
+                                <div id="ex-13">
+                                    <span class="text-xs font-bold text-teal-600 uppercase">មេរៀនទី១៣</span>
+                                    <h4 class="font-bold text-emerald-900 text-sm mb-1">Page Setup, Freeze Panes និងការពារឯកសារ</h4>
+                                    <p class="text-xs text-slate-500">ការបង្កកជួរដេក/ឈរ (Freeze Panes) ការចាក់សោការពារ Sheet/Workbook និងការកំណត់ Print Area ឱ្យបានស្អាត។</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MARIO TYPING TAB -->
+        <div id="tab-mario-typing" class="tab-content hidden space-y-6 animate-fade-in">
+            <div class="border-b border-slate-200 pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-red-500 text-xs font-semibold uppercase tracking-wider">ហ្គេមហ្វឹកហាត់វាយអក្សរ</span>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Mario Typing - ហ្វឹកហាត់ល្បឿនវាយអក្សររហ័ស</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="resetMarioGame()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-3 py-2 rounded-lg transition-all">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> ចាប់ផ្តើមថ្មី
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game Arena Card -->
+            <div class="bg-gradient-to-b from-sky-400 to-sky-600 rounded-2xl p-6 shadow-xl text-white relative overflow-hidden min-h-[450px] flex flex-col justify-between">
+                <!-- Score & Stats Bar -->
+                <div class="flex flex-wrap justify-between items-center bg-white/20 backdrop-blur-md rounded-xl p-4 text-sm font-bold">
+                    <div class="flex items-center space-x-4">
+                        <span><i class="fa-solid fa-trophy text-yellow-300 mr-1"></i> ពិន្ទុ៖ <span id="mario-score">0</span></span>
+                        <span><i class="fa-solid fa-gauge-high text-amber-300 mr-1"></i> ល្បឿន (WPM)៖ <span id="mario-wpm">0</span></span>
+                    </div>
+                    <div>
+                        <span id="mario-status" class="bg-emerald-500 text-white text-xs px-3 py-1.5 rounded-full shadow-sm">ចុច "ចាប់ផ្តើមលេង" ដើម្បីចាប់ផ្ដើម!</span>
+                    </div>
+                </div>
+
+                <!-- Mario Stage View -->
+                <div class="relative h-48 border-b-4 border-amber-800 bg-sky-300/40 rounded-xl overflow-hidden flex items-center px-8 shadow-inner">
+                    <!-- Clouds & Pipe backgrounds -->
+                    <div class="absolute top-4 left-10 text-white/60 text-4xl"><i class="fa-solid fa-cloud"></i></div>
+                    <div class="absolute top-10 right-20 text-white/60 text-5xl"><i class="fa-solid fa-cloud"></i></div>
+                    
+                    <!-- Pipe finish line -->
+                    <div class="absolute right-12 bottom-0 w-12 h-20 bg-green-600 border-2 border-green-800 rounded-t-lg flex items-center justify-center text-white text-xs font-bold">PIPE</div>
+                    
+                    <!-- Mario Character Runner -->
+                    <div id="mario-runner" class="absolute left-10 bottom-0 text-4xl transition-all duration-300 transform scale-x-150">
+                        🏃‍♂️
+                    </div>
+                </div>
+
+                <!-- Word Display Box -->
+                <div class="bg-white/95 text-slate-900 rounded-xl p-6 text-center shadow-lg space-y-4">
+                    <div class="text-xs text-slate-500 font-medium">វាយពាក្យខាងក្រោមឱ្យត្រូវតាមលំដាប់៖</div>
+                    <div id="mario-target-word" class="text-3xl sm:text-4xl font-extrabold tracking-widest text-indigo-600 font-mono">
+                        PRESS START
+                    </div>
+                    <div class="max-w-md mx-auto">
+                        <input type="text" id="mario-input" disabled placeholder="ចុចប៊ូតុងចាប់ផ្តើមដើម្បីវាយ..." class="w-full text-center p-3 text-lg border-2 border-slate-300 rounded-xl focus:outline-none focus:border-red-500 font-bold uppercase transition-all">
+                    </div>
+                    <div class="pt-2">
+                        <button id="mario-start-btn" onclick="startMarioGame()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3 rounded-xl text-base shadow-lg transition-all transform hover:scale-105">
+                            <i class="fa-solid fa-play mr-2"></i> ចាប់ផ្តើមលេង Mario Typing
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Exercise Modal Popup with full exercises -->
+    <div id="exercise-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden justify-center items-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden transform scale-95 transition-all duration-300 flex flex-col" id="exercise-modal-container">
+            <div id="exercise-header" class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-5 flex justify-between items-center">
+                <div class="flex items-center space-x-2.5">
+                    <i class="fa-solid fa-dumbbell text-2xl text-amber-300"></i>
+                    <div>
+                        <h3 class="font-bold text-base" id="exercise-modal-title">លំហាត់អនុវត្ត</h3>
+                        <p class="text-[10px] text-indigo-200">សៀវភៅលំហាត់អនុវត្តជាក់ស្តែង</p>
+                    </div>
+                </div>
+                <button onclick="closeExerciseModal()" class="text-white/80 hover:text-white text-2xl focus:outline-none h-8 w-8 rounded-full hover:bg-white/10 flex items-center justify-center transition-all">&times;</button>
+            </div>
+            <div class="p-6 space-y-6 max-h-[75vh] overflow-y-auto text-sm text-slate-700" id="exercise-content-body">
+                <!-- Injected via JS -->
+            </div>
+            <div class="bg-slate-50 border-t border-slate-200 p-4 flex justify-between items-center">
+                <span class="text-xs text-slate-500"><i class="fa-solid fa-circle-info mr-1"></i> លំហាត់អនុវត្តពីសៀវភៅគោលផ្លូវការឆ្នាំ ២០២៧</span>
+                <button onclick="closeExerciseModal()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-5 py-2 rounded-lg text-sm transition-all shadow">
+                    បិទផ្ទាំង
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Link Helper Modal for Registration & AI Tools -->
+    <div id="link-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden justify-center items-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden transform scale-95 transition-all duration-300 flex flex-col" id="link-modal-container">
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-5 flex justify-between items-center">
+                <div class="flex items-center space-x-2.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xl text-amber-200" id="link-modal-icon"></i>
+                    <h3 class="font-bold text-base" id="link-modal-title">តំណភ្ជាប់ AI វ័យឆ្លាត</h3>
+                </div>
+                <button onclick="closeLinkModal()" class="text-white/80 hover:text-white text-2xl focus:outline-none">&times;</button>
+            </div>
+            <div class="p-6 text-center space-y-4">
+                <p class="text-slate-600 text-sm text-left">លោកអ្នកអាចចុចបើក ឬចម្លងតំណភ្ជាប់ខាងក្រោម៖</p>
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs font-mono text-slate-500 break-all select-all text-left" id="link-modal-url"></div>
+                <div class="flex flex-col sm:flex-row gap-2 pt-2">
+                    <button id="link-modal-open-btn" class="w-full sm:w-1/2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-lg text-sm shadow">បើកតំណ</button>
+                    <button id="link-modal-copy-btn" class="w-full sm:w-1/2 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-lg text-sm shadow">ចម្លងតំណ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-lg shadow-xl flex items-center space-x-3 text-sm">
+        <span id="toast-icon" class="text-emerald-400 text-lg"><i class="fa-solid fa-circle-check"></i></span>
+        <span id="toast-msg">ជោគជ័យ!</span>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-500">
+        <p>© 2026-2027 មជ្ឈមណ្ឌល SCIENCE OF COMPUTER - MS Office Learning Hub.</p>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => { c.classList.add('hidden'); c.classList.remove('block'); });
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('block');
+            document.querySelectorAll('.tab-btn').forEach(b => { b.className = "tab-btn px-1.5 sm:px-2.5 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all"; });
+            const active = document.getElementById('btn-' + tabId);
+            if(active) active.className = "tab-btn px-1.5 sm:px-2.5 py-2 text-xs font-semibold rounded-lg text-blue-600 bg-blue-50 transition-all";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mario Typing Game Logic
+        const marioWords = ["WORD", "EXCEL", "COMPUTER", "SCIENCE", "OFFICE", "DATA", "FUNCTION", "VLOOKUP", "TABLE", "DOCUMENT", "LEARNING", "SCHOOL", "KEYBOARD", "SPEED", "MARIO", "TYPING", "SUCCESS", "STUDENT", "KHMER", "PYTHON"];
+        let marioScore = 0;
+        let currentMarioWord = "";
+        let marioStartTime = 0;
+        let marioGameActive = false;
+        let marioPositionX = 40; // in percentage
+
+        function startMarioGame() {
+            marioScore = 0;
+            marioPositionX = 10;
+            marioGameActive = true;
+            document.getElementById('mario-score').innerText = marioScore;
+            document.getElementById('mario-status').innerText = "កំពុងលេង... ប្រញាប់ឡើង!";
+            document.getElementById('mario-status').className = "bg-amber-500 text-white text-xs px-3 py-1.5 rounded-lg shadow-sm";
+            const input = document.getElementById('mario-input');
+            input.disabled = false;
+            input.value = "";
+            input.focus();
+            document.getElementById('mario-start-btn').innerText = "កំពុងលេង...";
+            document.getElementById('mario-start-btn').disabled = true;
+            marioStartTime = new Date().getTime();
+            nextMarioWord();
+        }
+
+        function nextMarioWord() {
+            const randomIndex = Math.floor(Math.random() * marioWords.length);
+            currentMarioWord = marioWords[randomIndex];
+            document.getElementById('mario-target-word').innerText = currentMarioWord;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const marioInput = document.getElementById('mario-input');
+            if(marioInput) {
+                marioInput.addEventListener('input', (e) => {
+                    if (!marioGameActive) return;
+                    const val = e.target.value.trim().toUpperCase();
+                    if (val === currentMarioWord) {
+                        marioScore += 10;
+                        marioPositionX += 12;
+                        if(marioPositionX > 85) marioPositionX = 85;
+                        document.getElementById('mario-runner').style.left = marioPositionX + '%';
+                        document.getElementById('mario-score').innerText = marioScore;
+                        
+                        // Calculate WPM approx
+                        const elapsedTime = (new Date().getTime() - marioStartTime) / 60000;
+                        const wpm = elapsedTime > 0 ? Math.round((marioScore / 5) / elapsedTime) : 0;
+                        document.getElementById('mario-wpm').innerText = wpm;
+
+                        e.target.value = "";
+                        if(marioScore >= 100) {
+                            marioGameActive = false;
+                            marioInput.disabled = true;
+                            document.getElementById('mario-status').innerText = "ជ័យជំនះ! Mario បានដល់គោលដៅហើយ!";
+                            document.getElementById('mario-status').className = "bg-green-600 text-white text-xs px-3 py-1.5 rounded-lg shadow-sm";
+                            document.getElementById('mario-start-btn').innerText = "លេងម្ដងទៀត";
+                            document.getElementById('mario-start-btn').disabled = false;
+                            showToast("អបអរសាទរ! អ្នកឈ្នះហ្គេម Mario Typing ហើយ!");
+                        } else {
+                            nextMarioWord();
+                        }
+                    }
+                });
+            }
+        });
+
+        function resetMarioGame() {
+            marioGameActive = false;
+            marioScore = 0;
+            marioPositionX = 10;
+            document.getElementById('mario-runner').style.left = '10%';
+            document.getElementById('mario-score').innerText = '0';
+            document.getElementById('mario-wpm').innerText = '0';
+            document.getElementById('mario-target-word').innerText = 'PRESS START';
+            document.getElementById('mario-status').innerText = 'ចុច "ចាប់ផ្តើមលេង" ដើម្បីចាប់ផ្ដើម!';
+            document.getElementById('mario-status').className = "bg-emerald-500 text-white text-xs px-3 py-1.5 rounded-lg shadow-sm";
+            const input = document.getElementById('mario-input');
+            input.value = '';
+            input.disabled = true;
+            const btn = document.getElementById('mario-start-btn');
+            btn.innerText = 'ចាប់ផ្តើមលេង Mario Typing';
+            btn.disabled = false;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        const aiLinks = {
+            word: { url: "https://chatgpt.com/", title: "AI Word វ័យឆ្លាត" },
+            excel: { url: "https://chatgpt.com/", title: "AI Excel វ័យឆ្លាត" },
+            register: { url: "https://share.gemini.google/9LRDTMUQP0l6", title: "តំណភ្ជាប់ចុះឈ្មោះចូលរៀន" },
+            mario: { url: "https://sites.google.com/view/khmer-english-mario-typing-gam/full-page-embed", title: "Mario Typing ហ្វឹកហាត់វាយអក្សរ" }
+        };
+
+        function handleAiLink(type) {
+            const data = aiLinks[type];
+            if(!data) return;
+            // Open link directly in a new tab for seamless user experience
+            window.open(data.url, '_blank');
+        }
+
+        function closeLinkModal() {
+            document.getElementById('link-modal').classList.add('hidden');
+            document.getElementById('link-modal').classList.remove('flex');
+        }
+
+        const exercises = {
+            word: {
+                title: "លំហាត់អនុវត្ត Microsoft Word (លំហាត់ទី១ ដល់ ១៣)",
+                color: "from-blue-700 to-indigo-800",
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-list-check mr-2"></i> ផ្នែកទី១៖ មូលដ្ឋានគ្រឹះ និងការគ្រប់គ្រងឯកសារ (មេរៀនទី១-៣)</h4>
+                            <p class="text-xs text-slate-600">បង្កើតឯកសារថ្មី វាយអត្ថបទខ្មែរ-អង់គ្លេស កែសម្រួលដោយ Find/Replace និង Save As ជា PDF ។</p>
+                        </div>
+                        <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-indigo-900 text-sm"><i class="fa-solid fa-font mr-2"></i> ផ្នែកទី២៖ ការធ្វើទ្រង់ទ្រាយអត្ថបទ និងកថាខណ្ឌ (មេរៀនទី៤-៦)</h4>
+                            <p class="text-xs text-slate-600">អនុវត្ត Font Formatting, តម្រឹម Justify, Line Spacing 1.5 និងបង្កើត Bullets & Numbering ។</p>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-file-contract mr-2"></i> ផ្នែកទី៣៖ រចនាសម្ព័ន្ធទំព័រ និងស្តង់ដារឯកសាររដ្ឋបាលខ្មែរ (មេរៀនទី៧-៨)</h4>
+                            <p class="text-xs text-slate-600">រៀបចំលិខិតរដ្ឋបាលខ្មែរ ១ទំព័រ និងដាក់ Header, Footer និង Page Number ឱ្យត្រូវស្តង់ដារ។</p>
+                        </div>
+                        <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-indigo-900 text-sm"><i class="fa-solid fa-table mr-2"></i> ផ្នែកទី៤៖ តារាង រូបភាព និងក្រាហ្វិក (មេរៀនទី៩-១០)</h4>
+                            <p class="text-xs text-slate-600">បង្កើតតារាងកាលវិភាគសិក្សា និងបញ្ចូលរូបភាព រូបរាង (Shapes) និង SmartArt ។</p>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i> ផ្នែកទី៥៖ ឧបករណ៍កម្រិតមធ្យម និងការបោះពុម្ព (មេរៀនទី១១-១៣)</h4>
+                            <p class="text-xs text-slate-600">បង្កើតមាតិកាស្វ័យប្រវត្តិ (TOC) ប្រើ Section Breaks, Mail Merge វិញ្ញាបនបត្រ និង Print Setup ។</p>
+                        </div>
+                    </div>
+                `
+            },
+            excel: {
+                title: "លំហាត់អនុវត្ត Microsoft Excel (លំហាត់ទី១ ដល់ ១៣)",
+                color: "from-emerald-700 to-teal-800",
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-emerald-900 text-sm"><i class="fa-solid fa-table mr-2"></i> ផ្នែកទី១៖ មូលដ្ឋានគ្រឹះ និងចំណុចប្រទាក់ (មេរៀនទី១-២)</h4>
+                            <p class="text-xs text-slate-600">បង្កើត Workbook ថ្មី បញ្ចូលទិន្នន័យឈ្មោះសិស្ស និងប្រើ AutoFill បំពេញលេខរៀងស្វ័យប្រវត្តិ។</p>
+                        </div>
+                        <div class="bg-teal-50 border border-teal-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-teal-900 text-sm"><i class="fa-solid fa-paint-roller mr-2"></i> ផ្នែកទី២៖ ការធ្វើទ្រង់ទ្រាយតារាង និងទិន្នន័យ (មេរៀនទី៣-៤)</h4>
+                            <p class="text-xs text-slate-600">រៀបចំតារាងបញ្ជីតម្លៃទំនិញ ដាក់ Borders, Fill Color និងកំណត់ Number Formatting ជា $, ៛ និង % ។</p>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-emerald-900 text-sm"><i class="fa-solid fa-calculator mr-2"></i> ផ្នែកទី៣៖ រូបមន្តគណនា និងអនុគមន៍ស្នូល (មេរៀនទី៥-៧)</h4>
+                            <p class="text-xs text-slate-600">គណនាតារាងប្រាក់ខែបុគ្គលិកដោយប្រើ <code>SUM</code>, <code>AVERAGE</code>, <code>MAX/MIN</code>, <code>IF</code> និង <code>SUMIF</code> ។</p>
+                        </div>
+                        <div class="bg-teal-50 border border-teal-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-teal-900 text-sm"><i class="fa-solid fa-magnifying-glass mr-2"></i> ផ្នែកទី៤៖ អនុគមន៍អត្ថបទ ស្វែងរក និងទិន្នន័យ (មេរៀនទី៨-១០)</h4>
+                            <p class="text-xs text-slate-600">កាត់កូដសម្គាល់ដោយ <code>LEFT/RIGHT/MID</code> ទាញតម្លៃទំនិញដោយ <code>VLOOKUP</code> និងបង្កើត Dropdown List ។</p>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-emerald-900 text-sm"><i class="fa-solid fa-chart-pie mr-2"></i> ផ្នែកទី៥៖ ក្រាហ្វិក របាយការណ៍ និងការបោះពុម្ព (មេរៀនទី១១-១៣)</h4>
+                            <p class="text-xs text-slate-600">បង្កើត PivotTable សង្ខេបការលក់ ដាក់ Conditional Formatting, Freeze Panes និងកំណត់ Print Area ។</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function openExerciseModal(type) {
+            const data = exercises[type];
+            if(!data) return;
+            document.getElementById('exercise-modal-title').innerText = data.title;
+            document.getElementById('exercise-header').className = `bg-gradient-to-r ${data.color} text-white p-5 flex justify-between items-center`;
+            document.getElementById('exercise-content-body').innerHTML = data.content;
+            
+            const modal = document.getElementById('exercise-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeExerciseModal() {
+            document.getElementById('exercise-modal').classList.add('hidden');
+            document.getElementById('exercise-modal').classList.remove('flex');
+        }
+
+        function exportToWord() {
+            const content = document.getElementById('word-editor-content').innerHTML;
+            const full = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body>" + content + "</body></html>";
+            const blob = new Blob(['\ufeff' + full], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'SCIENCE_OF_COMPUTER_Word.doc';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("ទាញយកឯកសារ Word បានជោគជ័យ!");
+        }
+
+        function exportToExcel() {
+            const table = document.getElementById('excel-table-content');
+            const full = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"></head><body>' + table.outerHTML + '</body></html>';
+            const blob = new Blob(['\ufeff' + full], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'SCIENCE_OF_COMPUTER_Excel.xls';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("ទាញយកឯកសារ Excel បានជោគជ័យ!");
+        }
+    </script>
+</body>
+</html>
